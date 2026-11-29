@@ -1,8 +1,10 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 const OverviewCards = () => {
     const [gameHistory, setGameHistory] = useState([]);
+    const { activeTheme } = useTheme();
 
     // Load saved game history
     useEffect(() => {
@@ -48,7 +50,6 @@ const OverviewCards = () => {
     let bestStreak = 0;
     let streak = 0;
 
-    // History is newest first, so reverse it for chronological calculation
     const chronologicalHistory = [...gameHistory].reverse();
 
     chronologicalHistory.forEach((game) => {
@@ -66,29 +67,21 @@ const OverviewCards = () => {
             title: "Games Played",
             value: gamesPlayed,
             icon: "🎮",
-            color: "text-purple-300",
-            border: "border-purple-400/20"
         },
         {
             title: "Win Rate",
             value: `${winRate}%`,
             icon: "🏆",
-            color: "text-cyan-300",
-            border: "border-cyan-400/20"
         },
         {
             title: "Current Streak",
             value: currentStreak,
             icon: "🔥",
-            color: "text-pink-300",
-            border: "border-pink-400/20"
         },
         {
             title: "Best Streak",
             value: bestStreak,
             icon: "⚡",
-            color: "text-yellow-300",
-            border: "border-yellow-400/20"
         }
     ];
 
@@ -97,10 +90,22 @@ const OverviewCards = () => {
             {stats.map((stat, index) => (
                 <div
                     key={index}
-                    className={`rounded-2xl border ${stat.border} bg-[#171329] p-4 sm:p-5 shadow-lg transition duration-200 hover:-translate-y-1`}
+                    className="
+                        rounded-2xl border p-4 sm:p-5
+                        shadow-lg transition duration-200
+                        hover:-translate-y-1
+                    "
+                    style={{
+                        backgroundColor: activeTheme.surface,
+                        borderColor: activeTheme.border,
+                    }}
                 >
+                    {/* CARD HEADER */}
                     <div className="flex items-center justify-between">
-                        <p className="text-xs sm:text-sm text-gray-400">
+                        <p
+                            className="text-xs sm:text-sm"
+                            style={{ color: activeTheme.muted }}
+                        >
                             {stat.title}
                         </p>
 
@@ -109,7 +114,14 @@ const OverviewCards = () => {
                         </span>
                     </div>
 
-                    <h2 className={`mt-4 text-3xl sm:text-4xl font-bold font-wordly ${stat.color}`}>
+                    {/* STAT VALUE */}
+                    <h2
+                        className="
+                            mt-4 text-3xl sm:text-4xl
+                            font-bold font-wordly
+                        "
+                        style={{ color: activeTheme.accent }}
+                    >
                         {stat.value}
                     </h2>
                 </div>

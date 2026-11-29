@@ -1,37 +1,51 @@
+
 import OverviewCards from "./OverviewCards";
 import GuessDistribution from "./GuessDistribution";
 import RecentGames from "./RecentGames";
 
+import { useTheme } from "../../context/ThemeContext";
+
 const StatsMain = () => {
-  return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    const { activeTheme } = useTheme();
 
-      {/* Page Heading */}
-      <div className="mb-8">
-        <h1 className="font-wordly text-4xl font-bold text-purple-300 sm:text-5xl">
-          Your Statistics
-        </h1>
+    return (
+        <main
+            className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8"
+            style={{ color: activeTheme.text }}
+        >
 
-        <p className="mt-2 text-sm text-gray-400 sm:text-base">
-          Track your progress and see how you're improving.
-        </p>
-      </div>
+            {/* PAGE HEADING */}
+            <div className="mb-8">
+                <h1
+                    className="font-wordly text-4xl font-bold sm:text-5xl"
+                    style={{ color: activeTheme.accent }}
+                >
+                    Your Statistics
+                </h1>
 
-      {/* Overview Cards */}
-      <OverviewCards />
+                <p
+                    className="mt-2 text-sm sm:text-base"
+                    style={{ color: activeTheme.muted }}
+                >
+                    Track your progress and see how you're improving.
+                </p>
+            </div>
 
-      {/* Guess Distribution */}
-      <div className="mt-8">
-        <GuessDistribution />
-      </div>
+            {/* OVERVIEW CARDS */}
+            <OverviewCards />
 
-      {/* Recent Games */}
-      <div className="mt-8">
-        <RecentGames />
-      </div>
+            {/* GUESS DISTRIBUTION */}
+            <div className="mt-8">
+                <GuessDistribution />
+            </div>
 
-    </main>
-  );
+            {/* RECENT GAMES */}
+            <div className="mt-8">
+                <RecentGames />
+            </div>
+
+        </main>
+    );
 };
 
 export default StatsMain;

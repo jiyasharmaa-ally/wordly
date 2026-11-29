@@ -1,16 +1,23 @@
-import React from 'react'
-import Nav from '../components/home/Nav'
-import StatsMain from '../components/Stats/StatsMain'
 
+import Nav from "../components/home/Nav";
+import StatsMain from "../components/Stats/StatsMain";
+import { useTheme } from "../context/ThemeContext";
 
 const Stats = () => {
-  return (
-    <div>
-        <Nav />
-        <StatsMain />
-        
-    </div>
-  )
-}
+    const { activeTheme } = useTheme();
 
-export default Stats
+    return (
+        <div
+            className="min-h-screen"
+            style={{
+                backgroundColor: activeTheme.background,
+                color: activeTheme.text
+            }}
+        >
+            <Nav />
+            <StatsMain />
+        </div>
+    );
+};
+
+export default Stats;

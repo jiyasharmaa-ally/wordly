@@ -1,8 +1,10 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 const GuessDistribution = () => {
     const [gameHistory, setGameHistory] = useState([]);
+    const { activeTheme } = useTheme();
 
     // Load saved game history
     useEffect(() => {
@@ -37,29 +39,54 @@ const GuessDistribution = () => {
     );
 
     return (
-        <div className="rounded-2xl border border-purple-400/20 bg-[#171329] p-5 sm:p-6">
+        <div
+            className="rounded-2xl border p-5 sm:p-6"
+            style={{
+                backgroundColor: activeTheme.surface,
+                borderColor: activeTheme.border
+            }}
+        >
 
-            <h2 className="mb-6 font-wordly text-2xl font-bold text-purple-300">
+            {/* HEADING */}
+            <h2
+                className="mb-6 font-wordly text-2xl font-bold"
+                style={{ color: activeTheme.accent }}
+            >
                 Guess Distribution
             </h2>
 
+            {/* DISTRIBUTION BARS */}
             <div className="space-y-4">
                 {distribution.map((item) => (
                     <div
                         key={item.attempts}
                         className="flex items-center gap-4"
                     >
-                        <span className="w-4 text-sm font-semibold text-gray-400">
+                        <span
+                            className="w-4 text-sm font-semibold"
+                            style={{ color: activeTheme.muted }}
+                        >
                             {item.attempts}
                         </span>
 
-                        <div className="h-8 flex-1 overflow-hidden rounded-md bg-white/5">
+                        <div
+                            className="h-8 flex-1 overflow-hidden rounded-md"
+                            style={{
+                                backgroundColor: activeTheme.background
+                            }}
+                        >
                             <div
-                                className="flex h-full min-w-0 items-center justify-end rounded-md bg-gradient-to-r from-purple-600 to-purple-400 px-3 text-sm font-bold text-white transition-all duration-500"
+                                className="
+                                    flex h-full min-w-0 items-center
+                                    justify-end rounded-md px-3
+                                    text-sm font-bold text-white
+                                    transition-all duration-500
+                                "
                                 style={{
                                     width: item.count > 0
                                         ? `${(item.count / maxCount) * 100}%`
-                                        : "0%"
+                                        : "0%",
+                                    background: `linear-gradient(to right, ${activeTheme.primary}, ${activeTheme.accent})`
                                 }}
                             >
                                 {item.count > 0 && item.count}
@@ -69,7 +96,11 @@ const GuessDistribution = () => {
                 ))}
             </div>
 
-            <p className="mt-5 text-xs text-gray-500">
+            {/* DESCRIPTION */}
+            <p
+                className="mt-5 text-xs"
+                style={{ color: activeTheme.muted }}
+            >
                 Number of games won on each attempt.
             </p>
 

@@ -3,18 +3,40 @@ import {
     House,
     Gamepad2,
     ChartNoAxesColumn,
-    Settings
+    Settings,
+    Palette,
+    ChevronRight,
+    ChevronLeft
 } from "lucide-react";
 
 import { Link, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTheme } from "../../context/ThemeContext";
 
 const Nav = () => {
     const location = useLocation();
+
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [activeMenu, setActiveMenu] = useState("settings");
 
     const { themeName, setThemeName, themes, activeTheme } = useTheme();
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (
+                settingsRef.current &&
+                !settingsRef.current.contains(event.target)
+            ) {
+                setSettingsOpen(false);
+                setActiveMenu("settings");
+            }
+        };
+
+        document.addEventListener("mousedown", handleOutsideClick);
+
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
+    }, []);
 
     const navLinks = [
         {
@@ -36,6 +58,12 @@ const Nav = () => {
             color: activeTheme.accent
         }
     ];
+
+    const closeSettings = () => {
+        setSettingsOpen(false);
+        setActiveMenu("settings");
+    };
+    const settingsRef = useRef(null);
 
     return (
         <section
@@ -104,10 +132,16 @@ const Nav = () => {
                 </nav>
 
                 {/* SETTINGS */}
-                <div className="relative shrink-0">
-
+                <div ref={settingsRef} className="relative shrink-0">
                     <button
-                        onClick={() => setSettingsOpen(!settingsOpen)}
+                        onClick={() => {
+                            if (settingsOpen) {
+                                closeSettings();
+                            } else {
+                                setSettingsOpen(true);
+                                setActiveMenu("settings");
+                            }
+                        }}
                         aria-label="Open settings"
                         aria-expanded={settingsOpen}
                         className="
@@ -128,6 +162,7 @@ const Nav = () => {
                             className="
                                 absolute right-0 top-full z-50 mt-3
                                 w-64 rounded-2xl border p-3
+                                animate-overlay
                             "
                             style={{
                                 backgroundColor: activeTheme.surface,
@@ -136,72 +171,111 @@ const Nav = () => {
                             }}
                         >
 
-                            {/* STATS */}
-                            <Link
-                                to="/stats"
-                                onClick={() => setSettingsOpen(false)}
-                                className="
-                                    flex items-center gap-3
-                                    rounded-xl px-4 py-3
-                                    font-wordly text-xl
-                                    transition-all hover:bg-white/10
-                                "
-                                style={{ color: activeTheme.text }}
-                            >
-                                <ChartNoAxesColumn size={22} />
-                                Stats
-                            </Link>
+                            {/* MAIN SETTINGS MENU */}
+                            {activeMenu === "settings" && (
+                                <div>
+                                    <h3
+                                        className="px-3 py-2 text-sm font-semibold"
+                                        style={{ color: activeTheme.muted }}
+                                    >
+                                        Settings
+                                    </h3>
 
-                            <div className="my-2 border-t border-white/10" />
-
-                            {/* THEMES */}
-                            <div className="px-3 py-2">
-
-                                <h3
-                                    className="mb-3 text-sm font-semibold"
-                                    style={{ color: activeTheme.muted }}
-                                >
-                                    Choose Theme
-                                </h3>
-
-                                <div className="grid grid-cols-2 gap-2">
-
-                                    {Object.entries(themes).map(([key, theme]) => (
-                                        <button
-                                            key={key}
-                                            onClick={() => setThemeName(key)}
-                                            className="
-                                                flex items-center gap-2
-                                                rounded-xl border px-3 py-3
-                                                text-sm font-semibold
-                                                transition-all duration-200
-                                                hover:bg-white/5
-                                            "
-                                            style={{
-                                                borderColor: themeName === key
-                                                    ? theme.accent
-                                                    : "rgba(255,255,255,0.1)",
-                                                backgroundColor: themeName === key
-                                                    ? `${theme.primary}25`
-                                                    : "transparent",
-                                                color: activeTheme.text
-                                            }}
-                                        >
-
-                                            <span
-                                                className="h-4 w-4 shrink-0 rounded-full"
-                                                style={{
-                                                    backgroundColor: theme.accent
-                                                }}
+                                    <button
+                                        onClick={() => setActiveMenu("themes")}
+                                        className="
+                                            flex w-full items-center justify-between
+                                            rounded-xl px-4 py-3
+                                            font-wordly text-xl
+                                            transition-all hover:bg-white/10 cursor-pointer
+                                        "
+                                        style={{ color: activeTheme.text }}
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <Palette
+                                                size={22}
+                                                style={{ color: activeTheme.accent }}
                                             />
+                                            Themes
+                                        </span>
 
-                                            {theme.name}
-
-                                        </button>
-                                    ))}
+                                        <ChevronRight
+                                            size={20}
+                                            style={{ color: activeTheme.muted }}
+                                        />
+                                    </button>
 
                                 </div>
-                            </div>
+                            )}
+
+                            {/* THEMES SUBMENU */}
+                            {activeMenu === "themes" && (
+                                <div>
+
+                                    {/* BACK BUTTON */}
+                                    <button
+                                        onClick={() => setActiveMenu("settings")}
+                                        className="
+                                            flex items-center gap-2
+                                            rounded-lg px-2 py-2
+                                            text-sm font-semibold
+                                            transition-all hover:bg-white/10 cursor-pointer
+                                        "
+                                        style={{ color: activeTheme.muted }}
+                                    >
+                                        <ChevronLeft size={18} />
+                                        Back to Settings
+                                    </button>
+
+                                    <div className="my-2 border-t border-white/10" />
+
+                                    <h3
+                                        className="px-3 py-2 text-sm font-semibold"
+                                        style={{ color: activeTheme.muted }}
+                                    >
+                                        Choose Theme
+                                    </h3>
+
+                                    <div className="grid grid-cols-2 gap-2">
+
+                                        {Object.entries(themes).map(([key, theme]) => (
+                                            <button
+                                                key={key}
+                                                onClick={() => setThemeName(key)}
+                                                aria-pressed={themeName === key}
+                                                className="
+                                                    flex items-center gap-2
+                                                    rounded-xl border px-3 py-3
+                                                    text-sm font-semibold
+                                                    transition-all duration-200
+                                                    hover:bg-white/5 cursor-pointer
+                                                "
+                                                style={{
+                                                    borderColor: themeName === key
+                                                        ? theme.accent
+                                                        : "rgba(255,255,255,0.1)",
+
+                                                    backgroundColor: themeName === key
+                                                        ? `${theme.primary}25`
+                                                        : "transparent",
+
+                                                    color: activeTheme.text
+                                                }}
+                                            >
+                                                <span
+                                                    className="h-4 w-4 shrink-0 rounded-full"
+                                                    style={{
+                                                        backgroundColor: theme.accent
+                                                    }}
+                                                />
+
+                                                {theme.name}
+                                            </button>
+                                        ))}
+
+                                    </div>
+                                </div>
+                            )}
 
                         </div>
                     )}
