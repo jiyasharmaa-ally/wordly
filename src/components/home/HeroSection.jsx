@@ -1,18 +1,28 @@
-import LeftHero from "./LeftHero"
-import RightHero from "./RightHero"
+
+import LeftHero from "./LeftHero";
+import RightHero from "./RightHero";
+import { useTheme } from "../../context/ThemeContext";
 
 const HeroSection = () => {
+  const { activeTheme } = useTheme();
+
   return (
-    <div className="bg-[#111326] min-h-screen lg:flex min-w-0 text-white">
-      <div className="lg:w-11/20 min-w-0">
+    <div
+      className="min-h-screen min-w-0 lg:flex"
+      style={{
+        backgroundColor: activeTheme.background,
+        color: activeTheme.text,
+      }}
+    >
+      <div className="min-w-0 lg:w-11/20">
         <LeftHero />
       </div>
 
-      <div className="lg:w-9/20 min-w-0">
+      <div className="min-w-0 lg:w-9/20">
         <RightHero />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default HeroSection
+export default HeroSection;

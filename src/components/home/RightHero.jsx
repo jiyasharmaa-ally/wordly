@@ -1,28 +1,30 @@
 
-import React from 'react'
+import React from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 const RightHero = () => {
+    const { activeTheme } = useTheme();
+
     return (
-
-        <section className="w-full min-w-0 lg:mt-6 max-[376px]:hidden ">
+        <section
+            className="w-full min-w-0 lg:mt-6 max-[376px]:hidden"
+            style={{ color: activeTheme.text }}
+        >
             <div className="relative w-full h-[620px]">
-                {/* W TILE */}
 
+                {/* W TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-green-300/60
-    bg-linear-to-br from-green-400 via-green-500 to-green-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(34,197,94,0.5)]
-    -rotate-12
-    shadow-[0_8px_0_#15803D,0_14px_20px_rgba(34,197,94,0.35),0_0_30px_rgba(34,197,94,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-     animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute lg:top-[10%] lg:left-[10%] top-[8%] left-[15%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-green-300/60
+                    bg-linear-to-br from-green-400 via-green-500 to-green-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(34,197,94,0.5)]
+                    -rotate-12
+                    shadow-[0_8px_0_#15803D,0_14px_20px_rgba(34,197,94,0.35),0_0_30px_rgba(34,197,94,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute lg:top-[10%] lg:left-[10%] top-[8%] left-[15%]
+                ">
                     W
                 </div>
 
@@ -35,95 +37,81 @@ hover:rotate-0
 
                 {/* O TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-indigo-300/60
-    bg-linear-to-br from-indigo-400 via-indigo-500 to-indigo-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(99,102,241,0.5)]
-    rotate-10
-    shadow-[0_8px_0_#3730a3,0_14px_20px_rgba(99,102,241,0.35),0_0_30px_rgba(99,102,241,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-     animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute 	top-[2%] left-[40%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-indigo-300/60
+                    bg-linear-to-br from-indigo-400 via-indigo-500 to-indigo-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(99,102,241,0.5)]
+                    rotate-10
+                    shadow-[0_8px_0_#3730a3,0_14px_20px_rgba(99,102,241,0.35),0_0_30px_rgba(99,102,241,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute top-[2%] left-[40%]
+                ">
                     O
                 </div>
 
                 {/* R TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-yellow-300/60
-    bg-linear-to-br from-yellow-400 via-yellow-500 to-yellow-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.3),0_0_12px_rgba(234,179,8,0.5)]
-    -rotate-10
-    shadow-[0_8px_0_#A16207,0_14px_20px_rgba(234,179,8,0.35),0_0_30px_rgba(234,179,8,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-     animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute 	lg:top-[20%] lg:right-[8%] top-[10%] right-[15%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-yellow-300/60
+                    bg-linear-to-br from-yellow-400 via-yellow-500 to-yellow-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.3),0_0_12px_rgba(234,179,8,0.5)]
+                    -rotate-10
+                    shadow-[0_8px_0_#A16207,0_14px_20px_rgba(234,179,8,0.35),0_0_30px_rgba(234,179,8,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute lg:top-[20%] lg:right-[8%] top-[10%] right-[15%]
+                ">
                     R
                 </div>
 
                 {/* D TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-pink-300/60
-    bg-linear-to-br from-pink-400 via-pink-500 to-pink-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(244,114,182,0.5)]
-    -rotate-20
-    shadow-[0_8px_0_#BE185D,0_14px_20px_rgba(244,114,182,0.35),0_0_30px_rgba(244,114,182,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-   animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute lg:bottom-[35%] lg:left-[2%] bottom-[58%] left-[15%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-pink-300/60
+                    bg-linear-to-br from-pink-400 via-pink-500 to-pink-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(244,114,182,0.5)]
+                    -rotate-20
+                    shadow-[0_8px_0_#BE185D,0_14px_20px_rgba(244,114,182,0.35),0_0_30px_rgba(244,114,182,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute lg:bottom-[35%] lg:left-[2%] bottom-[58%] left-[15%]
+                ">
                     D
                 </div>
 
                 {/* L TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-blue-300/60
-    bg-linear-to-br from-blue-400 via-blue-500 to-blue-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(59,130,246,0.5)]
-    rotate-20
-    shadow-[0_8px_0_#1D4ED8,0_14px_20px_rgba(59,130,246,0.35),0_0_30px_rgba(59,130,246,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-   animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute lg:bottom-[35%] lg:left-[35%] bottom-[50%] left-[40%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-blue-300/60
+                    bg-linear-to-br from-blue-400 via-blue-500 to-blue-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(59,130,246,0.5)]
+                    rotate-20
+                    shadow-[0_8px_0_#1D4ED8,0_14px_20px_rgba(59,130,246,0.35),0_0_30px_rgba(59,130,246,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute lg:bottom-[35%] lg:left-[35%] bottom-[50%] left-[40%]
+                ">
                     L
                 </div>
+
                 {/* Y TILE */}
                 <div className="
-    lg:w-35 lg:h-35 w-22 h-22
-    flex items-center justify-center
-    rounded-4xl
-    border border-rose-300/60
-    bg-linear-to-br from-rose-400 via-rose-500 to-rose-700
-    text-white text-7xl font-wordly font-bold
-    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(244,63,140,0.5)]
-    rotate-10
-    shadow-[0_8px_0_#9F1239,0_14px_20px_rgba(244,63,140,0.35),0_0_30px_rgba(244,63,140,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
-     animate-float
-transition-transform duration-100
-hover:rotate-0
-    absolute lg:bottom-[25%] lg:right-[9%] bottom-[55%] right-[15%]
-">
+                    lg:w-35 lg:h-35 w-22 h-22
+                    flex items-center justify-center
+                    rounded-4xl border border-rose-300/60
+                    bg-linear-to-br from-rose-400 via-rose-500 to-rose-700
+                    text-white text-7xl font-wordly font-bold
+                    [text-shadow:0_3px_5px_rgba(0,0,0,0.25),0_0_12px_rgba(244,63,140,0.5)]
+                    rotate-10
+                    shadow-[0_8px_0_#9F1239,0_14px_20px_rgba(244,63,140,0.35),0_0_30px_rgba(244,63,140,0.2),inset_0_3px_8px_rgba(255,255,255,0.45),inset_0_-8px_12px_rgba(0,0,0,0.2)]
+                    animate-float transition-transform duration-100 hover:rotate-0
+                    absolute lg:bottom-[25%] lg:right-[9%] bottom-[55%] right-[15%]
+                ">
                     Y
                 </div>
 
@@ -153,9 +141,7 @@ hover:rotate-0
 
             </div>
         </section>
+    );
+};
 
-
-    )
-}
-
-export default RightHero
+export default RightHero;

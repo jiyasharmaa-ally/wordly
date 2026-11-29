@@ -1,54 +1,67 @@
 
-import { House, Gamepad2, ChartNoAxesColumn, Settings } from "lucide-react"
-import { Link, useLocation } from "react-router-dom"
-import { useState } from "react"
+import {
+    House,
+    Gamepad2,
+    ChartNoAxesColumn,
+    Settings
+} from "lucide-react";
+
+import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 const Nav = () => {
-    const location = useLocation()
-    const [settingsOpen, setSettingsOpen] = useState(false)
+    const location = useLocation();
+    const [settingsOpen, setSettingsOpen] = useState(false);
+
+    const { themeName, setThemeName, themes, activeTheme } = useTheme();
 
     const navLinks = [
         {
             name: "Home",
             path: "/",
             icon: House,
-            color: "#C084FC"
+            color: activeTheme.accent
         },
         {
             name: "How To Play",
             path: "/how-to-play",
             icon: Gamepad2,
-            color: "#22D3EE"
+            color: activeTheme.secondary
         },
         {
             name: "Stats",
             path: "/stats",
             icon: ChartNoAxesColumn,
-            color: "#F472B6"
+            color: activeTheme.accent
         }
-    ]
+    ];
 
     return (
-        <section className="bg-[#111326] px-4 lg:px-12 py-4 text-white">
+        <section
+            className="px-4 py-4 text-white lg:px-12"
+            style={{ backgroundColor: activeTheme.background }}
+        >
 
-            <div className="
-                flex flex-row
-                lg:h-20
-                lg:px-8
-                px-4 py-3 lg:py-0
-                items-center justify-between
-                rounded-3xl lg:rounded-full
-                border border-purple-400/30
-                bg-[#19172F]/80
-                shadow-[0_0_15px_rgba(168,85,247,0.15),inset_0_1px_5px_rgba(255,255,255,0.05)]
-            ">
+            <div
+                className="
+                    flex flex-row items-center justify-between
+                    rounded-3xl border px-4 py-3
+                    lg:h-20 lg:rounded-full lg:px-8 lg:py-0
+                "
+                style={{
+                    backgroundColor: activeTheme.surface,
+                    borderColor: activeTheme.border,
+                    boxShadow: `0 0 15px ${activeTheme.border}`
+                }}
+            >
 
                 {/* LOGO */}
-                <Link to="/" className="w-28 lg:w-48 h-12 shrink-0">
+                <Link to="/" className="h-12 w-28 shrink-0 lg:w-48">
                     <img
                         src="/images/logo.png"
                         alt="Wordly logo"
-                        className="w-full h-full object-contain"
+                        className="h-full w-full object-contain"
                     />
                 </Link>
 
@@ -56,12 +69,11 @@ const Nav = () => {
                 <nav className="hidden lg:block">
                     <ul className="
                         flex items-center justify-center
-                        gap-8
-                        font-wordly text-2xl
+                        gap-8 font-wordly text-2xl
                     ">
                         {navLinks.map((item) => {
-                            const Icon = item.icon
-                            const active = location.pathname === item.path
+                            const Icon = item.icon;
+                            const active = location.pathname === item.path;
 
                             return (
                                 <li key={item.path}>
@@ -74,12 +86,11 @@ const Nav = () => {
                                         } : {}}
                                         className={`
                                             flex items-center gap-2
-                                            px-4 py-1.5
-                                            rounded-full border
+                                            rounded-full border px-4 py-1.5
                                             transition-all duration-300
                                             ${active
-                                                ? "shadow-[0_0_12px_rgba(34,211,238,0.2)]"
-                                                : "border-transparent hover:text-[#22D3EE] hover:bg-white/5"
+                                                ? ""
+                                                : "border-transparent hover:bg-white/5"
                                             }
                                         `}
                                     >
@@ -87,7 +98,7 @@ const Nav = () => {
                                         <span>{item.name}</span>
                                     </Link>
                                 </li>
-                            )
+                            );
                         })}
                     </ul>
                 </nav>
@@ -100,47 +111,98 @@ const Nav = () => {
                         aria-label="Open settings"
                         aria-expanded={settingsOpen}
                         className="
-                            p-2.5
-                            rounded-2xl
-                            border border-purple-400/40
-                            bg-purple-500/10
-                            hover:bg-purple-500/25
-                            hover:rotate-90
-                            transition-all duration-300
-                            cursor-pointer
+                            cursor-pointer rounded-2xl border p-2.5
+                            transition-all duration-300 hover:rotate-90
                         "
+                        style={{
+                            borderColor: activeTheme.border,
+                            backgroundColor: `${activeTheme.primary}15`
+                        }}
                     >
                         <Settings size={28} />
                     </button>
 
                     {/* SETTINGS DROPDOWN */}
                     {settingsOpen && (
-                        <div className="
-                            absolute right-0 top-full mt-3
-                            z-50
-                            min-w-44
-                            p-2
-                            rounded-2xl
-                            border border-purple-400/40
-                            bg-[#19172F]
-                            shadow-[0_0_20px_rgba(168,85,247,0.25)]
-                        ">
+                        <div
+                            className="
+                                absolute right-0 top-full z-50 mt-3
+                                w-64 rounded-2xl border p-3
+                            "
+                            style={{
+                                backgroundColor: activeTheme.surface,
+                                borderColor: activeTheme.border,
+                                boxShadow: `0 0 20px ${activeTheme.border}`
+                            }}
+                        >
+
+                            {/* STATS */}
                             <Link
                                 to="/stats"
                                 onClick={() => setSettingsOpen(false)}
                                 className="
                                     flex items-center gap-3
-                                    px-4 py-3
-                                    rounded-xl
+                                    rounded-xl px-4 py-3
                                     font-wordly text-xl
-                                    hover:bg-purple-500/20
-                                    hover:text-[#F472B6]
-                                    transition-all
+                                    transition-all hover:bg-white/10
                                 "
+                                style={{ color: activeTheme.text }}
                             >
                                 <ChartNoAxesColumn size={22} />
                                 Stats
                             </Link>
+
+                            <div className="my-2 border-t border-white/10" />
+
+                            {/* THEMES */}
+                            <div className="px-3 py-2">
+
+                                <h3
+                                    className="mb-3 text-sm font-semibold"
+                                    style={{ color: activeTheme.muted }}
+                                >
+                                    Choose Theme
+                                </h3>
+
+                                <div className="grid grid-cols-2 gap-2">
+
+                                    {Object.entries(themes).map(([key, theme]) => (
+                                        <button
+                                            key={key}
+                                            onClick={() => setThemeName(key)}
+                                            className="
+                                                flex items-center gap-2
+                                                rounded-xl border px-3 py-3
+                                                text-sm font-semibold
+                                                transition-all duration-200
+                                                hover:bg-white/5
+                                            "
+                                            style={{
+                                                borderColor: themeName === key
+                                                    ? theme.accent
+                                                    : "rgba(255,255,255,0.1)",
+                                                backgroundColor: themeName === key
+                                                    ? `${theme.primary}25`
+                                                    : "transparent",
+                                                color: activeTheme.text
+                                            }}
+                                        >
+
+                                            <span
+                                                className="h-4 w-4 shrink-0 rounded-full"
+                                                style={{
+                                                    backgroundColor: theme.accent
+                                                }}
+                                            />
+
+                                            {theme.name}
+
+                                        </button>
+                                    ))}
+
+                                </div>
+                            </div>
+
                         </div>
                     )}
 
@@ -148,7 +210,7 @@ const Nav = () => {
 
             </div>
         </section>
-    )
-}
+    );
+};
 
-export default Nav
+export default Nav;

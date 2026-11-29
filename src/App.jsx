@@ -3,9 +3,11 @@ import Home from './pages/Home'
 import HowToPlay from './pages/HowToPlay'
 import Stats from './pages/Stats'
 import Play from './pages/Play'
+import { ThemeProvider } from "./context/ThemeContext";
 function App() {
   return (
-    <BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
     <Routes>
       <Route path='/' element= {<Home />} />
       <Route path='how-to-play' element= {<HowToPlay />} />
@@ -14,6 +16,8 @@ function App() {
 
     </Routes>
     </BrowserRouter>
+      </ThemeProvider>
+    
   )
 }
 

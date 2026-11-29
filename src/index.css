@@ -77,3 +77,31 @@ body,
 .animate-toast-out {
   animation: toastFadeOut 0.35s ease-in forwards;
 }
+
+.theme-bg {
+  background-color: var(--theme-bg);
+}
+
+.theme-surface {
+  background-color: var(--theme-surface);
+}
+
+.theme-primary {
+  background-color: var(--theme-primary);
+}
+
+.theme-text {
+  color: var(--theme-text);
+}
+
+.theme-muted {
+  color: var(--theme-muted);
+}
+
+.theme-accent {
+  color: var(--theme-accent);
+}
+
+.theme-border {
+  border-color: var(--theme-border);
+}
