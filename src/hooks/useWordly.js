@@ -215,6 +215,56 @@ const useWordly = () => {
         setcurrentGuess("");
     };
 
+    
+    // Keep the latest game handlers available
+    const keyboardHandlers = useRef({});
+
+    keyboardHandlers.current = {
+        addLetter,
+        removeLetter,
+        submitGuess,
+        isWordLoading,
+        isChecking,
+        gameWon,
+        gameLost
+    };
+
+    // Physical keyboard support
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            const {
+                addLetter,
+                removeLetter,
+                submitGuess,
+                isWordLoading,
+                isChecking,
+                gameWon,
+                gameLost
+            } = keyboardHandlers.current;
+
+            if (isWordLoading || isChecking || gameWon || gameLost) {
+                return;
+            }
+
+            if (/^[a-zA-Z]$/.test(e.key)) {
+                addLetter(e.key.toUpperCase());
+            } else if (e.key === "Backspace") {
+                e.preventDefault();
+                removeLetter();
+            } else if (e.key === "Enter") {
+                e.preventDefault();
+                submitGuess();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
+
+
     // Save completed game to history
     useEffect(() => {
         if ((!gameWon && !gameLost) || gameSavedRef.current) {
