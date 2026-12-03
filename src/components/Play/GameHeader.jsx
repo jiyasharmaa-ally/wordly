@@ -20,22 +20,31 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
 
     return (
         <section
-            className="flex justify-center px-4"
+            className="flex justify-center px-2 sm:px-4"
             style={{ color: activeTheme.text }}
         >
-            <div className="flex items-center justify-center gap-5 lg:gap-10 flex-wrap">
+            <div className="
+                flex items-center justify-center
+                gap-3 sm:gap-4 lg:gap-10
+                flex-wrap
+            ">
 
                 {/* DAILY WORD */}
                 <div
                     className="
-                        flex items-center justify-center gap-3
-                        h-[58px] px-7 rounded-full border
+                        flex items-center justify-center gap-2
+                        h-12 sm:h-[58px]
+                        px-4 sm:px-7
+                        rounded-full border
                     "
                     style={controlStyle}
                 >
-                    <Calendar size={25} />
+                    <Calendar size={22} />
 
-                    <span className="font-wordly text-2xl tracking-wide">
+                    <span className="
+                        font-wordly text-lg sm:text-xl lg:text-2xl
+                        tracking-wide whitespace-nowrap
+                    ">
                         Daily Word
                     </span>
                 </div>
@@ -44,11 +53,16 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                 <div
                     className="
                         flex items-center justify-center
-                        h-[58px] px-8 rounded-full border
+                        h-12 sm:h-[58px]
+                        px-4 sm:px-8
+                        rounded-full border
                     "
                     style={controlStyle}
                 >
-                    <span className="text-2xl font-wordly tracking-wide">
+                    <span className="
+                        text-lg sm:text-xl lg:text-2xl
+                        font-wordly tracking-wide whitespace-nowrap
+                    ">
                         Attempt {currentRow + 1} / 6
                     </span>
                 </div>
@@ -60,7 +74,7 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                     aria-label="Get a hint"
                     className={`
                         flex items-center justify-center
-                        w-[60px] h-[58px]
+                        w-12 h-12 sm:w-[60px] sm:h-[58px]
                         border rounded-full
                         transition-all duration-200
                         ${hintUsed
@@ -73,7 +87,7 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                         color: "#FACC15"
                     }}
                 >
-                    <Lightbulb size={28} />
+                    <Lightbulb size={24} />
                 </button>
 
                 {/* RESET */}
@@ -82,31 +96,17 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                     aria-label="Restart game"
                     className="
                         flex items-center justify-center
-                        w-[60px] h-[58px]
+                        w-12 h-12 sm:w-[60px] sm:h-[58px]
                         border rounded-full cursor-pointer
                         transition-all duration-200
                         hover:scale-105 hover:rotate-[-45deg]
                     "
                     style={controlStyle}
                 >
-                    <RotateCcw size={28} />
+                    <RotateCcw size={24} />
                 </button>
 
-                {/* STATS */}
-                <Link
-                    to="/stats"
-                    aria-label="View statistics"
-                    className="
-                        flex items-center justify-center
-                        w-[60px] h-[58px]
-                        border rounded-full
-                        transition-all duration-200
-                        hover:scale-105
-                    "
-                    style={controlStyle}
-                >
-                    <ChartColumnBig size={28} />
-                </Link>
+                
 
             </div>
         </section>

@@ -14,7 +14,10 @@ const Stats = () => {
                 color: activeTheme.text
             }}
         >
-            <Nav />
+            <div className="hidden lg:block">
+                <Nav />
+            </div>
+
             <StatsMain />
         </div>
     );

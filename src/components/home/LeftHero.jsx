@@ -55,7 +55,7 @@ const LeftHero = () => {
                     <span className="absolute block rounded-full lg:w-7.5 w-[20px] h-2.25 bg-yellow-400 rotate-40 bottom-0 lg:right-65 right-0 max-[400px]:-right-2 shadow-[0_0_12px_rgba(250,204,21,0.8)]"></span>
                 </div>
 
-                <p className="mt-5 lg:text-3xl text-xl font-wordly">
+                <p className="mt-5 lg:text-3xl text-lg font-wordly">
                     Challenge your brain, find the hidden word and keep your winning streak alive!
                 </p>
 
@@ -120,36 +120,38 @@ const LeftHero = () => {
                 </div>
 
                 {/* GAME FEATURES */}
+
                 <div>
                     <div className="
-                        flex flex-wrap lg:justify-start justify-center
-                        lg:flex-nowrap lg:mt-5 mt-3 lg:gap-20
-                        gap-x-4 gap-y-2 max-[400px]:gap-x-2
-                    ">
+        flex flex-nowrap items-center justify-center
+        lg:justify-start lg:mt-5 mt-3
+        gap-3 sm:gap-5 lg:gap-20
+    ">
 
-                        <div className="flex items-center gap-2 max-[400px]:gap-1 shrink-0">
-                            <img className="w-6 h-6" src="/images/targeting.png" alt="" />
-                            <p className="font-wordly whitespace-nowrap lg:text-xl text-sm">
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                            <img className="w-5 h-5 sm:w-6 sm:h-6" src="/images/targeting.png" alt="" />
+                            <p className="font-wordly whitespace-nowrap text-xs sm:text-sm lg:text-xl">
                                 5 Letters
                             </p>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
-                            <img className="w-6 h-6" src="/images/thunder.png" alt="" />
-                            <p className="font-wordly whitespace-nowrap lg:text-xl text-sm">
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                            <img className="w-5 h-5 sm:w-6 sm:h-6" src="/images/thunder.png" alt="" />
+                            <p className="font-wordly whitespace-nowrap text-xs sm:text-sm lg:text-xl">
                                 6 Attempts
                             </p>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0 basis-full justify-center lg:basis-auto">
-                            <img className="w-6 h-6" src="/images/infinite.png" alt="" />
-                            <p className="font-wordly whitespace-nowrap lg:text-xl text-sm">
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                            <img className="w-5 h-5 sm:w-6 sm:h-6" src="/images/infinite.png" alt="" />
+                            <p className="font-wordly whitespace-nowrap text-xs sm:text-sm lg:text-xl">
                                 Unlimited Games
                             </p>
                         </div>
 
                     </div>
                 </div>
+
 
             </div>
 

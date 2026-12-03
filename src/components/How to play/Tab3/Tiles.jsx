@@ -19,7 +19,7 @@ const Tiles = ({ num }) => {
             }}
         >
             {num}
-            <div className="absolute top-[38%] lg:right-[1%] right-[6%] -rotate-20 w-10 h-10">
+            <div className="absolute top-[38%] lg:right-[1%] right-[2%] -rotate-20 w-10 h-10">
                 <span className="absolute w-1 h-4 bg-yellow-400 rounded-full rotate-12 -top-6 left-4"></span>
                 <span className="absolute w-1 h-4 bg-yellow-400 rounded-full rotate-45 -top-5 left-8"></span>
                 <span className="absolute w-1 h-4 bg-yellow-400 rounded-full rotate-75 -top-1 left-10"></span>

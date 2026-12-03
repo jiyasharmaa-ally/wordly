@@ -56,7 +56,7 @@ const Tab1 = () => {
             </p>
 
             {/* YELLOW DECORATIVE STRIPS */}
-            <div className="absolute top-[55%] lg:top-[46%] right-[8%] w-10 h-10">
+            <div className="absolute top-[50%] lg:top-[46%] lg:right-[8%] right-[4%] w-10 h-10 lg:rotate-0 -rotate-10">
                 <span className="absolute w-1.5 h-5 bg-yellow-400 rounded-full rotate-12 -top-6 left-4"></span>
                 <span className="absolute w-1.5 h-5 bg-yellow-400 rounded-full rotate-45 -top-5 left-8"></span>
                 <span className="absolute w-1.5 h-5 bg-yellow-400 rounded-full rotate-75 -top-1 left-10"></span>
