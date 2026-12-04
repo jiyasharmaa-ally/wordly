@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import {
     Settings as SettingsIcon,
     ChartNoAxesColumn,
+    Gamepad2,
     Palette,
     ChevronRight,
     ChevronLeft,
@@ -158,6 +159,58 @@ const Settings = ({ isOpen, onClose }) => {
                                 borderColor: `${activeTheme.border}80`
                             }}
                         />
+
+                        {/* HOW TO PLAY - MOBILE ONLY */}
+<Link
+    to="/how-to-play"
+    onClick={closeSettings}
+    className="
+        lg:hidden
+        flex w-full items-center gap-3
+        rounded-xl border p-3
+        transition-all duration-200
+        hover:brightness-110
+    "
+    style={{
+        borderColor: `${activeTheme.accent}60`,
+        backgroundColor: `${activeTheme.primary}20`,
+        color: activeTheme.text
+    }}
+>
+    <span
+        className="
+            flex h-11 w-11 shrink-0
+            items-center justify-center
+            rounded-xl
+        "
+        style={{
+            backgroundColor: `${activeTheme.accent}30`
+        }}
+    >
+        <Gamepad2
+            size={23}
+            style={{ color: activeTheme.accent }}
+        />
+    </span>
+
+    <span className="min-w-0 flex-1">
+        <span className="block font-wordly text-xl">
+            How To Play
+        </span>
+
+        <span
+            className="block text-xs"
+            style={{ color: activeTheme.muted }}
+        >
+            Learn the rules and gameplay
+        </span>
+    </span>
+
+    <ChevronRight
+        size={21}
+        style={{ color: activeTheme.accent }}
+    />
+</Link>
 
                         {/* STATISTICS - MOBILE ONLY */}
                         <Link

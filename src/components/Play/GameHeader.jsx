@@ -1,9 +1,7 @@
 
-import { Link } from "react-router-dom";
 import {
     Calendar,
     Lightbulb,
-    ChartColumnBig,
     RotateCcw
 } from "lucide-react";
 
@@ -24,17 +22,18 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
             style={{ color: activeTheme.text }}
         >
             <div className="
-                flex items-center justify-center
-                gap-3 sm:gap-4 lg:gap-10
-                flex-wrap
+                grid grid-cols-2 place-items-center
+                gap-x-3 gap-y-3
+                lg:flex lg:items-center lg:justify-center lg:gap-10
             ">
 
                 {/* DAILY WORD */}
                 <div
                     className="
                         flex items-center justify-center gap-2
+                        w-full lg:w-auto
                         h-12 sm:h-[58px]
-                        px-4 sm:px-7
+                        px-3 sm:px-7
                         rounded-full border
                     "
                     style={controlStyle}
@@ -53,8 +52,9 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                 <div
                     className="
                         flex items-center justify-center
+                        w-full lg:w-auto
                         h-12 sm:h-[58px]
-                        px-4 sm:px-8
+                        px-3 sm:px-8
                         rounded-full border
                     "
                     style={controlStyle}
@@ -67,46 +67,53 @@ const GameHeader = ({ resetGame, currentRow, getHint, hintUsed }) => {
                     </span>
                 </div>
 
-                {/* HINT */}
-                <button
-                    onClick={getHint}
-                    disabled={hintUsed}
-                    aria-label="Get a hint"
-                    className={`
-                        flex items-center justify-center
-                        w-12 h-12 sm:w-[60px] sm:h-[58px]
-                        border rounded-full
-                        transition-all duration-200
-                        ${hintUsed
-                            ? "opacity-40 cursor-not-allowed"
-                            : "cursor-pointer hover:scale-105"
-                        }
-                    `}
-                    style={{
-                        ...controlStyle,
-                        color: "#FACC15"
-                    }}
-                >
-                    <Lightbulb size={24} />
-                </button>
+                {/* HINT + RESET GROUP */}
+                <div className="
+    col-span-2
+    flex items-center justify-center gap-4
+    lg:contents
+">
 
-                {/* RESET */}
-                <button
-                    onClick={resetGame}
-                    aria-label="Restart game"
-                    className="
-                        flex items-center justify-center
-                        w-12 h-12 sm:w-[60px] sm:h-[58px]
-                        border rounded-full cursor-pointer
-                        transition-all duration-200
-                        hover:scale-105 hover:rotate-[-45deg]
-                    "
-                    style={controlStyle}
-                >
-                    <RotateCcw size={24} />
-                </button>
+                    {/* HINT */}
+                    <button
+                        onClick={getHint}
+                        disabled={hintUsed}
+                        aria-label="Get a hint"
+                        className={`
+            flex items-center justify-center
+            w-12 h-12 sm:w-[60px] sm:h-[58px]
+            border rounded-full
+            transition-all duration-200
+            ${hintUsed
+                                ? "opacity-40 cursor-not-allowed"
+                                : "cursor-pointer hover:scale-105"
+                            }
+        `}
+                        style={{
+                            ...controlStyle,
+                            color: "#FACC15"
+                        }}
+                    >
+                        <Lightbulb size={24} />
+                    </button>
 
-                
+                    {/* RESET */}
+                    <button
+                        onClick={resetGame}
+                        aria-label="Restart game"
+                        className="
+            flex items-center justify-center
+            w-12 h-12 sm:w-[60px] sm:h-[58px]
+            border rounded-full cursor-pointer
+            transition-all duration-200
+            hover:scale-105 hover:rotate-[-45deg]
+        "
+                        style={controlStyle}
+                    >
+                        <RotateCcw size={24} />
+                    </button>
+
+                </div>
 
             </div>
         </section>
